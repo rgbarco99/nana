@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Solo será una pregunta</title>
+<meta name="description" content="Un trámite rápido de la Oficina de Verificación de Cumpleaños.">
+<meta property="og:title" content="Solo será una pregunta">
+<meta property="og:description" content="Un trámite rápido de la Oficina de Verificación de Cumpleaños.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#ffb8d2;--ink:#1b1464;--red:#c8102e;--milk:#fffaf5;--wine:#3f0a2b;--fat:Caprasimo,"Cooper Black",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Newsreader,Georgia,serif;overflow-x:clip;transition:background-color .35s}
+h1{font:400 clamp(30px,5.4vw,54px)/1.04 var(--fat);margin:0;text-wrap:balance}
+h1:focus{outline:none}
+button{font:400 20px/1.1 var(--fat);color:var(--ink);background:var(--milk);border:3px solid var(--ink);border-radius:14px;min-height:56px;padding:10px 26px;cursor:pointer;box-shadow:0 6px 0 var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{box-shadow:0 2px 0 var(--ink)}
+button.si{background:var(--red);color:#fff}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(4vw,16px)}
+header p{margin:0;font-weight:600;line-height:1.15;max-width:22ch}
+#sonido{font:600 15px/1 Newsreader,Georgia,serif;min-height:44px;padding:8px 14px;box-shadow:none;border-width:2px;border-radius:10px;flex:none}
+main{width:100%;max-width:1240px;margin:0 auto;padding:4px max(4vw,16px) 0;display:grid;gap:18px 14px;grid-template:"titulo titulo" auto "tarta dice" auto "zona zona" 1fr/minmax(0,.92fr) minmax(0,1fr)}
+h1{grid-area:titulo}
+#tarta{grid-area:tarta;align-self:end}
+#tarta svg{display:block;width:100%;max-height:38vh;overflow:visible}
+#dice{grid-area:dice;align-self:center;position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;min-height:8.6em;display:flex;align-items:center;margin:0}
+#dice::before{content:"";position:absolute;left:-13px;top:50%;width:20px;height:20px;background:#fff;border:3px solid var(--ink);border-width:0 0 3px 3px;transform:rotate(45deg)}
+#zona{grid-area:zona;padding-bottom:26px}
+footer{background:var(--ink);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:2}
+footer p{margin:0;font-weight:600;white-space:nowrap}
+#huecos{display:flex;gap:6px}
+#huecos i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+#huecos i.hecho{background:#ff6d9f;border-color:#ff6d9f}
+@media(max-width:759px){
+#zona{align-self:center}
+#zona>.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#zona>.duo>button{min-height:64px}
+#zona .carga,#zona .carga+.no{grid-column:1/-1}
+#zona{padding-bottom:18px}
+#zona .surtido{row-gap:13px}#zona .surtido button{min-height:50px}
+#zona .clausulas{margin-bottom:10px}
+}
+@media(min-width:760px){
+main{grid-template:"titulo tarta" auto "dice tarta" auto "zona tarta" 1fr/minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;padding-top:2vh}
+#tarta svg{max-height:calc(100vh - 170px)}
+#dice{font-size:20px;min-height:5.8em;padding:16px 22px;align-self:start}
+#dice::before{left:auto;right:-13px;border-width:3px 3px 0 0}
+}
+</style>
+<div id="app">
+<header><p>Oficina de Verificación de Cumpleaños</p><button id="sonido" type="button" aria-pressed="false">Quitar música</button></header>
+<main>
+<h1 id="titulo" tabindex="-1">Solo será una pregunta</h1>
+<div id="tarta">
+<svg id="inspector" viewBox="-30 0 460 474" role="img" aria-label="El inspector: una tarta con gorra, gafas y bigote">
+<defs><clipPath id="corte"><path d="M60 190V400Q60 430 200 430Q340 430 340 400V190Z"/></clipPath></defs>
+<ellipse cx="200" cy="420" rx="196" ry="30" fill="#1b1464"/><ellipse cx="200" cy="412" rx="196" ry="30" fill="#fffaf5" stroke="#1b1464" stroke-width="5"/><path d="M160 446h80l18 28H142Z" fill="#1b1464"/>
+<path d="M70 326Q2 330 34 384" fill="none" stroke="#1b1464" stroke-width="17" stroke-linecap="round"/><circle cx="37" cy="388" r="15" fill="#fffaf5" stroke="#1b1464" stroke-width="5"/>
+<g clip-path="url(#corte)"><rect x="40" y="170" width="320" height="270" fill="#f0a552"/><path d="M60 352Q60 378 200 378Q340 378 340 352V374Q340 400 200 400Q60 400 60 374Z" fill="#fff3e6"/><path d="M282 170H360V440H262Q300 330 282 170Z" fill="#1b1464" opacity=".13"/></g>
+<path d="M60 190V400Q60 430 200 430Q340 430 340 400V190" fill="none" stroke="#1b1464" stroke-width="5"/>
+<path d="M60 186V222Q62 244 78 244Q94 244 95 226Q106 214 117 226Q118 236 128 236Q138 236 140 224Q170 212 186 228Q188 242 201 242Q214 242 216 226Q240 214 262 226Q264 240 276 240Q288 240 290 224Q302 216 311 230Q312 252 326 252Q340 250 340 224V186Z" fill="#ee4d8b" stroke="#1b1464" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="200" cy="186" rx="140" ry="32" fill="#ff7fae" stroke="#1b1464" stroke-width="5"/>
+<g id="vela"><path d="M190 96h20v88q-10 6-20 0Z" fill="#fffaf5" stroke="#1b1464" stroke-width="4"/><path d="M190 116l20-12v14l-20 12Zm0 30l20-12v14l-20 12Z" fill="#8ed1ff"/><path d="M200 96V84" stroke="#1b1464" stroke-width="4"/>
+<g id="llama"><path d="M200 26C214 48 222 58 222 70A22 20 0 0 1 178 70C178 56 194 48 200 26Z" fill="#ffc83d"/><path d="M200 52C207 62 211 68 211 74A11 11 0 0 1 189 74C189 66 197 62 200 52Z" fill="#fff6d8"/></g></g>
+<g id="mofletes"><ellipse cx="106" cy="312" rx="20" ry="12" fill="#ee4d8b" opacity=".55"/><ellipse cx="294" cy="312" rx="20" ry="12" fill="#ee4d8b" opacity=".55"/></g>
+<g id="ojos"><ellipse cx="155" cy="272" rx="25" ry="28" fill="#fff"/><ellipse cx="245" cy="272" rx="25" ry="28" fill="#fff"/><g id="pupilas"><circle cx="155" cy="272" r="12" fill="#1b1464"/><circle cx="245" cy="272" r="12" fill="#1b1464"/><circle cx="151" cy="267" r="4" fill="#fff"/><circle cx="241" cy="267" r="4" fill="#fff"/></g></g>
+<g id="gafas" fill="none" stroke="#1b1464" stroke-width="6"><circle cx="155" cy="272" r="34"/><circle cx="245" cy="272" r="34"/><path d="M189 268q11-9 22 0M121 266l-58-10M279 266l58-10"/></g>
+<path id="cejaI" d="M122 228q32-18 64 2" fill="none" stroke="#1b1464" stroke-width="12" stroke-linecap="round"/><path id="cejaD" d="M214 230q32-20 64-2" fill="none" stroke="#1b1464" stroke-width="12" stroke-linecap="round"/>
+<path id="boca" d="M180 342q20 0 40 0" fill="#7a0f2f" stroke="#1b1464" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="bigote" d="M200 312C178 294 142 300 124 326C116 336 104 334 102 324C96 344 116 354 136 346C162 338 186 340 200 326C214 340 238 338 264 346C284 354 304 344 298 324C296 334 284 336 276 326C258 300 222 294 200 312Z" fill="#1b1464"/>
+<path id="corbata" d="M200 366l-34-15v34Zm0 0l34-15v34Z" fill="#c8102e" stroke="#1b1464" stroke-width="5" stroke-linejoin="round"/>
+<g id="gorra"><path d="M84 122C70 58 330 58 316 122L294 172Q200 196 106 172Z" fill="#1b1464"/><path d="M98 112C96 80 160 72 200 74" fill="none" stroke="#5a50c8" stroke-width="7" stroke-linecap="round"/><path d="M103 158Q200 184 297 158L300 186Q200 214 100 186Z" fill="#c8102e" stroke="#1b1464" stroke-width="5"/><path d="M104 188Q200 214 296 188Q304 226 200 230Q96 226 104 188Z" fill="#0f0a42"/><path d="M122 206Q160 219 206 219" fill="none" stroke="#5a50c8" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="130" r="25" fill="#ffd84d" stroke="#0f0a42" stroke-width="4"/><path d="M195 128h10v17h-10Z" fill="#c8102e"/><path d="M200 111q8 8 0 14q-8-6 0-14Z" fill="#fff"/></g>
+<g id="brazo"><path d="M330 330Q398 336 384 268" fill="none" stroke="#1b1464" stroke-width="17" stroke-linecap="round"/><g id="tampon"><path d="M352 206h60v22h-60Z" fill="#c8102e" stroke="#1b1464" stroke-width="5"/><path d="M376 228h12v30h-12Z" fill="#f0a552" stroke="#1b1464" stroke-width="5"/></g><circle cx="383" cy="262" r="17" fill="#fffaf5" stroke="#1b1464" stroke-width="5"/></g>
+</svg>
+</div>
+<p id="dice" aria-live="polite"><span id="frase">La Oficina necesita aclarar un detalle con usted. Un trámite rápido, sin letra pequeña y con banda de música.</span></p>
+<div id="zona"><div class="duo"><button type="button" class="si" id="empezar">Pasar a ventanilla</button></div></div>
+</main>
+<footer><p id="cuenta">Suba el volumen</p><div id="huecos" aria-hidden="true"></div></footer>
+</div>
+
+<style>
+#inspector g,#inspector path{transform-box:fill-box}
+#vela,#mofletes{opacity:0}
+#brazo{transform-origin:0 100%;transition:transform .16s cubic-bezier(.6,0,1,1)}
+#brazo.golpe{transform:rotate(58deg)}
+#cejaI,#cejaD{transform-origin:center;transition:transform .25s}
+#gorra,#bigote,#gafas,#corbata,#tampon{transition:transform 1s cubic-bezier(.3,-.3,.7,1),opacity .5s .5s;transform-origin:center}
+#llama{transform-origin:50% 100%;animation:llama 1.1s infinite alternate ease-in-out}
+@keyframes llama{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.94,1.08) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+
+.duo{position:relative;display:flex;flex-wrap:wrap;gap:20px 24px;align-items:center}
+.duo>button{min-width:128px;font-size:26px}
+.huye{transition:transform .22s cubic-bezier(.2,1.5,.5,1);z-index:5;position:relative}
+.surtido{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:16px 14px}
+.surtido button{font-size:18px;padding:8px 10px}
+.surtido .gastado{background:transparent;color:var(--ink);border-style:dashed;box-shadow:none;text-decoration:none}
+.tornillo{position:relative;transform-origin:16px 16px;transition:transform .9s cubic-bezier(.3,1.9,.5,1)}
+.tornillo::before,.tornillo::after{content:"";position:absolute;top:7px;width:10px;height:10px;border-radius:50%;background:linear-gradient(45deg,#fff 42%,var(--ink) 42% 58%,#fff 58%)}
+.tornillo::before{left:7px}.tornillo::after{right:7px}
+.tornillo.cuelga{transform:rotate(78deg)}.tornillo.cuelga::after{opacity:0}
+.tornillo.cae{transform:translateY(110vh) rotate(210deg);transition:transform .9s cubic-bezier(.5,0,1,.6);z-index:5}
+.turno{display:flex;flex-wrap:wrap;gap:4px 28px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 20px;margin:0 0 22px;width:fit-content;max-width:100%}
+.turno b{display:block;font:400 34px/1.1 var(--fat);font-variant-numeric:tabular-nums}
+.clausulas{border:0;padding:0;margin:0 0 20px;display:grid;gap:4px}
+.clausulas label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.25}
+.clausulas input{flex:none;width:28px;height:28px;accent-color:var(--red);margin:0}
+.carga{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;min-width:min(270px,100%)!important}
+.carga::before{content:"";position:absolute;inset:0;background:#7d0119;transform:scaleX(var(--p,0));transform-origin:0 0}
+.carga span{position:relative}
+.reto{display:flex;gap:18px;align-items:center}
+.retos{flex:none;display:grid;grid-template-columns:repeat(3,clamp(54px,17vw,88px));gap:8px}
+.reto .duo{flex:1;display:grid;gap:22px;max-width:190px}.reto .duo>button{min-width:0;min-height:72px;padding:10px}
+.retos button{padding:4px;aspect-ratio:1;min-height:0;box-shadow:none;border-radius:10px;background:#fff}
+.retos button[aria-pressed=true]{background:#ffd84d;border-width:5px}
+.retos svg{width:100%;height:100%;display:block}
+.pegatina{position:relative;padding:0;min-width:150px!important;height:70px}
+.pegatina i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:var(--red);color:#fff;border-radius:10px;transform-origin:0 0;transition:transform .8s cubic-bezier(.5,0,.9,.5),opacity .3s .6s}
+.pegatina.fuera i{transform:rotate(64deg) translateY(70vh);opacity:0}
+.recogida{display:grid;gap:10px;max-width:430px}
+.recogida label{font-weight:600}
+.recogida div{display:flex;flex-wrap:wrap;gap:14px}
+.recogida input{flex:1 1 170px;font:400 22px/1 var(--fat);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:56px;padding:8px 16px}
+#sello{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9;padding:20px}
+#sello b{font:400 clamp(38px,9vw,104px)/1 var(--fat);text-align:center;color:var(--red);background:rgba(255,255,255,.93);border:clamp(6px,1vw,11px) solid var(--red);border-radius:18px;padding:.24em .5em .3em;transform:rotate(-9deg);animation:sello .2s cubic-bezier(.6,0,1,1)}
+@keyframes sello{from{transform:rotate(-20deg) scale(3);opacity:0}}
+.tiembla{animation:tiembla .3s}
+@keyframes tiembla{25%{translate:-7px 0}50%{translate:6px 0}75%{translate:-4px 0}}
+</style>
+<div id="sello" hidden><b></b></div>
+
+<style>
+body.fin{background:var(--wine);color:#fff0e2}
+#fin{min-height:100%;padding:28px max(5vw,16px) 40px;background:radial-gradient(circle at 50% 190px,#a8285c 0,#6b1440 260px,var(--wine) 620px)}
+#fin .hoja{max-width:1160px;margin:0 auto;display:grid;gap:28px 64px}
+#velada{text-align:center;display:grid;justify-items:center;gap:20px;align-content:start}
+#hueco{width:100%}
+#velada svg{display:block;margin:0 auto;width:min(300px,70vw);overflow:visible}
+#fin button{background:#fff0e2;border-color:#fff0e2;color:var(--wine);box-shadow:none}
+#carta{font-size:20px;line-height:1.6;max-width:62ch;overflow-wrap:break-word}
+#carta.corta{font-size:clamp(24px,3.4vw,32px);line-height:1.4}
+#carta p{margin:0 0 1em;white-space:pre-line}
+#carta .saludo{font:400 clamp(32px,5vw,50px)/1.08 var(--fat);text-wrap:balance}
+#musica{display:grid;gap:14px;width:min(400px,100%)}
+#cancion{width:100%;max-height:52vh;border-radius:14px;background:#22041a}
+#mandos{display:flex;align-items:center;gap:14px}
+#mandos button{font-size:17px;min-height:48px;min-width:112px;padding:8px 16px}
+#avance{flex:1;accent-color:#ff8fb8;height:32px}
+#fin small{font-size:15px;color:#ffc9dc}
+#fin #repetir{background:transparent;color:#ffc9dc;border:0;font:400 16px Newsreader,Georgia,serif;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}
+.fin #vela,.fin #mofletes{opacity:1;transition:opacity .6s .7s}
+.libre #gorra{transform:translate(-160px,-260px) rotate(-70deg);opacity:0}
+.libre #bigote{transform:translate(20px,190px) rotate(28deg);opacity:0}
+.libre #gafas{transform:translate(170px,-160px) rotate(50deg);opacity:0}
+.libre #tampon,.libre #corbata{transform:translateY(120px) rotate(40deg);opacity:0}
+.apagada #llama{visibility:hidden}
+.confeti{position:fixed;top:0;left:0;width:10px;height:16px;pointer-events:none;z-index:8}
+@media(min-width:820px){
+#fin{padding-top:6vh;background:radial-gradient(circle at 27% 30vh,#a8285c 0,#6b1440 300px,var(--wine) 760px)}
+#fin .hoja{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;min-height:78vh}
+#velada{position:sticky;top:5vh;align-self:start}
+#velada svg{width:min(430px,100%);max-height:66vh}
+}
+</style>
+<section id="fin" hidden>
+<div class="hoja">
+<div id="velada"><div id="hueco"></div><button type="button" id="soplar">Soplar la vela</button>
+<div id="musica"><video id="cancion" playsinline preload="auto" hidden></video>
+<div id="mandos" hidden><button type="button" id="play">Pausar</button><input type="range" id="avance" min="0" max="1000" value="0" aria-label="Avance de la canción"></div>
+<small id="falta" hidden>La canción no ha cargado, así que toca la caja de música.</small></div>
+</div>
+<div>
+<article id="carta" tabindex="-1" style="outline:none"></article>
+<button type="button" id="repetir">Repetir el trámite, por gusto</button>
+</div>
+</div>
+</section>
+
+<script>
+{
+/* ---------- Encrypted content: 12-byte IV followed by AES-256-GCM data ---------- */
+const S_LETTER_FILE = 'carta.bin';
+const S_SONG_FILE = 'cancion.bin';
+const S_SALT = 'b10d1e1225da315035fc6572ccec992f';
+const I_ITERATIONS = 600000;
+
+const fnEl = sId => document.getElementById(sId);
+const bCalm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I_TOTAL = 10;           // joke screens
+const I_RULING = I_TOTAL + 1; // ruling screen
+const I_FINAL = I_TOTAL + 2;  // letter and song
+
+const oState = { iStep: 0, iTries: 0, iHere: 0, fLastTry: 0, bBusy: false, bSongMissing: false };
+
+/* ---------- Audio: everything is synthesised, no external files ---------- */
+const oAudio = (() => {
+  let oCtx, oMaster, oBand, iTimer = 0, fNextNote = 0, iTick = 0, bMuted = false, iBoxTimer = 0, oBox;
+  const fnFreq = iMidi => 440 * 2 ** ((iMidi - 69) / 12);
+
+  // [midi note, length in eighths]; 0 is a rest. 16 bars of original polka.
+  const aMelody = [
+    [67,1],[68,1],[69,1],[71,1],[72,2],[76,2], [75,1],[76,1],[72,2],[67,2],[0,2],
+    [69,1],[70,1],[71,1],[72,1],[77,2],[81,2], [79,1],[78,1],[79,2],[76,2],[0,2],
+    [74,1],[0,1],[74,1],[78,1],[81,2],[78,2],  [80,1],[81,1],[78,2],[74,2],[0,2],
+    [79,1],[77,1],[74,1],[71,1],[67,2],[71,2], [74,3],[73,1],[74,2],[0,2],
+    [67,1],[68,1],[69,1],[71,1],[72,2],[76,2], [75,1],[76,1],[72,2],[70,2],[0,2],
+    [69,1],[72,1],[77,1],[81,1],[84,2],[81,2], [80,1],[84,1],[80,1],[77,1],[72,2],[0,2],
+    [76,1],[79,1],[76,1],[72,1],[67,2],[72,2], [74,1],[75,1],[76,1],[77,1],[79,1],[77,1],[74,1],[71,1],
+    [72,2],[67,1],[67,1],[69,2],[67,2],        [0,2],[71,2],[72,2],[0,2]
+  ];
+  const oChords = { C:[48,43,[64,67,72]], F:[41,48,[65,69,72]], D:[50,45,[66,69,72]], G:[43,50,[65,67,71]], C7:[48,43,[64,67,70]], Fm:[41,48,[65,68,72]] };
+  const aBars = ['C','C','F','C','D','D','G','G','C','C7','F','Fm','C','G','C','C'];
+  const mNotes = new Map();
+  let iTotalTicks = 0;
+  aMelody.forEach(([iMidi, iLen]) => { if (iMidi) mNotes.set(iTotalTicks, [iMidi, iLen]); iTotalTicks += iLen; });
+
+  const fnTone = ({ fHz, fHzEnd, fAt = oCtx.currentTime, fLen = .2, sType = 'triangle', fVol = .2, fCut = 6000, fVibrato = 0, oOut = oMaster }) => {
+    const oOsc = oCtx.createOscillator(), oGain = oCtx.createGain(), oFilter = oCtx.createBiquadFilter();
+    oOsc.type = sType; oOsc.frequency.setValueAtTime(fHz, fAt);
+    if (fHzEnd) oOsc.frequency.exponentialRampToValueAtTime(fHzEnd, fAt + fLen);
+    if (fVibrato) {
+      const oLfo = oCtx.createOscillator(), oDepth = oCtx.createGain();
+      oLfo.frequency.value = 7; oDepth.gain.value = fVibrato;
+      oLfo.connect(oDepth).connect(oOsc.frequency); oLfo.start(fAt); oLfo.stop(fAt + fLen + .1);
+    }
+    oFilter.type = 'lowpass'; oFilter.frequency.value = fCut;
+    oGain.gain.setValueAtTime(.0001, fAt);
+    oGain.gain.exponentialRampToValueAtTime(fVol, fAt + .012);
+    oGain.gain.exponentialRampToValueAtTime(.0001, fAt + fLen);
+    oOsc.connect(oFilter).connect(oGain).connect(oOut);
+    oOsc.start(fAt); oOsc.stop(fAt + fLen + .05);
+  };
+  const fnNoise = ({ fAt = oCtx.currentTime, fLen = .05, fVol = .1, fCut = 3000, sType = 'highpass', oOut = oMaster }) => {
+    const oBuffer = oCtx.createBuffer(1, Math.ceil(oCtx.sampleRate * fLen), oCtx.sampleRate), aData = oBuffer.getChannelData(0);
+    for (let i = 0; i < aData.length; i++) aData[i] = (Math.random() * 2 - 1) * (1 - i / aData.length) ** 2;
+    const oSource = oCtx.createBufferSource(), oFilter = oCtx.createBiquadFilter(), oGain = oCtx.createGain();
+    oSource.buffer = oBuffer; oFilter.type = sType; oFilter.frequency.value = fCut; oGain.gain.value = fVol;
+    oSource.connect(oFilter).connect(oGain).connect(oOut); oSource.start(fAt);
+  };
+
+  // The band speeds up on every screen and climbs a semitone every two
+  const fnSchedule = () => {
+    while (fNextNote < oCtx.currentTime + .22) {
+      const iLevel = Math.min(oState.iStep, I_TOTAL), fEighth = 60 / (108 + iLevel * 5) / 2, iKey = Math.floor(iLevel / 2);
+      const [iRoot, iFifth, aTriad] = oChords[aBars[Math.floor(iTick / 8)]], iBeat = iTick % 8;
+      if (iBeat === 0 || iBeat === 4) {
+        const iBass = (iBeat ? iFifth : iRoot) + iKey;
+        fnTone({ fHz: fnFreq(iBass), fAt: fNextNote, fLen: fEighth * 1.5, sType: 'sawtooth', fVol: .3, fCut: 520, oOut: oBand });
+      }
+      if (iBeat === 2 || iBeat === 6) {
+        aTriad.forEach(iMidi => fnTone({ fHz: fnFreq(iMidi - 12 + iKey), fAt: fNextNote, fLen: .09, sType: 'square', fVol: .05, fCut: 1800, oOut: oBand }));
+        fnNoise({ fAt: fNextNote, fVol: .07, fCut: 5000, oOut: oBand });
+      }
+      const aNote = mNotes.get(iTick);
+      if (aNote) fnTone({ fHz: fnFreq(aNote[0] + iKey), fAt: fNextNote, fLen: fEighth * aNote[1] * .82, sType: 'square', fVol: .12, fCut: 1700, fVibrato: aNote[1] > 1 ? 7 : 0, oOut: oBand });
+      fNextNote += fEighth; iTick = (iTick + 1) % iTotalTicks;
+    }
+  };
+
+  // Music box with the traditional birthday tune (public domain), used until the song file exists
+  const aBirthday = [[72,.75],[72,.25],[74,1],[72,1],[77,1],[76,2],[72,.75],[72,.25],[74,1],[72,1],[79,1],[77,2],[72,.75],[72,.25],[84,1],[81,1],[77,1],[76,1],[74,1],[82,.75],[82,.25],[81,1],[77,1],[79,1],[77,3]];
+  const fnBoxLoop = () => {
+    let fAt = oCtx.currentTime + .15;
+    aBirthday.forEach(([iMidi, fBeats]) => {
+      const fHz = fnFreq(iMidi);
+      fnTone({ fHz, fAt, fLen: 2.2, sType: 'sine', fVol: .16, oOut: oBox });
+      fnTone({ fHz: fHz * 4, fAt, fLen: .7, sType: 'sine', fVol: .035, fCut: 9000, oOut: oBox });
+      fAt += fBeats * .62;
+    });
+    iBoxTimer = setTimeout(fnBoxLoop, (fAt - oCtx.currentTime + 1) * 1000);
+  };
+
+  const oSounds = {
+    boing: () => { fnTone({ fHz: 190, fHzEnd: 560, fLen: .28, fVol: .3, fVibrato: 40 }); },
+    pop: () => fnTone({ fHz: 700, fHzEnd: 180, fLen: .1, sType: 'sine', fVol: .35 }),
+    whistle: () => fnTone({ fHz: 1500, fHzEnd: 190, fLen: .95, sType: 'sine', fVol: .25, fVibrato: 18 }),
+    tick: () => fnTone({ fHz: 900, fLen: .04, sType: 'square', fVol: .08 }),
+    stamp: () => { fnTone({ fHz: 130, fHzEnd: 45, fLen: .22, sType: 'sine', fVol: .8 }); fnNoise({ fLen: .12, fVol: .5, fCut: 900, sType: 'lowpass' }); },
+    sad: () => [58, 57, 56, 55].forEach((iMidi, i) => fnTone({ fHz: fnFreq(iMidi), fHzEnd: i === 3 ? fnFreq(53) : undefined, fAt: oCtx.currentTime + i * .24, fLen: i === 3 ? .8 : .22, sType: 'sawtooth', fVol: .2, fCut: 900, fVibrato: i === 3 ? 9 : 0 })),
+    fanfare: () => [[67,0,.14],[67,.15,.14],[67,.3,.14],[72,.45,.4],[76,.45,.4],[79,.85,.8],[84,.85,.8]].forEach(([iMidi, fDelay, fLen]) => fnTone({ fHz: fnFreq(iMidi), fAt: oCtx.currentTime + fDelay, fLen, sType: 'sawtooth', fVol: .16, fCut: 2600 })),
+    chime: () => [77, 81, 84, 89].forEach((iMidi, i) => fnTone({ fHz: fnFreq(iMidi), fAt: oCtx.currentTime + i * .09, fLen: 1.4, sType: 'sine', fVol: .14 }))
+  };
+
+  return {
+    wake: () => {
+      if (!oCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        oCtx = new Ctx(); oMaster = oCtx.createGain(); oMaster.gain.value = bMuted ? 0 : .75; oMaster.connect(oCtx.createDynamicsCompressor()).connect(oCtx.destination);
+      }
+      if (oCtx.state !== 'running' && !document.hidden) oCtx.resume();
+    },
+    band: () => {
+      if (!oCtx || iTimer) return;
+      oBand = oCtx.createGain(); oBand.gain.value = .62; oBand.connect(oMaster);
+      iTick = 0; fNextNote = oCtx.currentTime + .08; iTimer = setInterval(fnSchedule, 60);
+    },
+    stopBand: (fFade = .8) => {
+      if (!iTimer) return;
+      clearInterval(iTimer); iTimer = 0;
+      oBand.gain.setTargetAtTime(0, oCtx.currentTime, fFade / 3);
+    },
+    duck: () => { if (oBand && iTimer) { oBand.gain.setTargetAtTime(.12, oCtx.currentTime, .02); oBand.gain.setTargetAtTime(.62, oCtx.currentTime + .75, .12); } },
+    box: () => { if (!oCtx || iBoxTimer) return; oBox = oCtx.createGain(); oBox.connect(oMaster); fnBoxLoop(); },
+    stopBox: () => { if (!iBoxTimer) return; clearTimeout(iBoxTimer); iBoxTimer = 0; oBox.gain.setTargetAtTime(0, oCtx.currentTime, .1); },
+    play: sName => { if (oCtx) oSounds[sName](); },
+    isMuted: () => bMuted,
+    mute: bValue => { bMuted = bValue; if (oCtx) oMaster.gain.setTargetAtTime(bValue ? 0 : .75, oCtx.currentTime, .03); },
+    hidden: bHidden => { if (oCtx) bHidden ? oCtx.suspend() : oCtx.resume(); }
+  };
+})();
+
+/* ---------- The inspector ---------- */
+const oMouths = { serio: 'M180 344q20 0 40 0', sonrisa: 'M172 338q28 30 56 0', boquiabierto: 'M186 346q14-12 28 0q2 22-14 22q-16 0-14-22Z', torcido: 'M180 348q22-2 40-12', carcajada: 'M164 332q36 6 72 0q-4 40-36 40q-32 0-36-40Z' };
+const oBrows = { serio: [0, 0, 0], sonrisa: [-8, 8, -5], boquiabierto: [-14, 14, -14], torcido: [14, 12, -2], carcajada: [-12, 12, -10], severo: [18, -18, 5] };
+const fnMood = (sMouth, sBrow = sMouth) => {
+  const [iLeft, iRight, iLift] = oBrows[sBrow];
+  fnEl('boca').setAttribute('d', oMouths[sMouth]);
+  fnEl('cejaI').style.transform = `translateY(${iLift}px) rotate(${iLeft}deg)`;
+  fnEl('cejaD').style.transform = `translateY(${iLift}px) rotate(${iRight}deg)`;
+};
+const fnLook = (fX, fY) => {
+  const oBox = fnEl('ojos').getBoundingClientRect();
+  const fDx = fX - (oBox.left + oBox.width / 2), fDy = fY - (oBox.top + oBox.height / 2), fDist = Math.hypot(fDx, fDy) || 1, fReach = Math.min(12, fDist / 9);
+  fnEl('pupilas').setAttribute('transform', `translate(${(fDx / fDist * fReach).toFixed(1)} ${(fDy / fDist * fReach).toFixed(1)})`);
+};
+const fnSay = sText => { fnEl('frase').textContent = sText; };
+
+/* ---------- Helpers shared by the screens ---------- */
+const fnMake = (sTag, sClass = '', sText = '') => {
+  const dNode = document.createElement(sTag);
+  if (sClass) dNode.className = sClass;
+  if (sText) dNode.textContent = sText;
+  if (sTag === 'button') dNode.type = 'button';
+  return dNode;
+};
+const fnButton = (sText, sClass, fnPress) => { const dButton = fnMake('button', sClass, sText); dButton.addEventListener('click', fnPress); return dButton; };
+const fnShake = dNode => { dNode.classList.remove('tiembla'); void dNode.offsetWidth; dNode.classList.add('tiembla'); };
+
+// Registers one attempt to say yes. Returns how many this screen has had, or 0 for a repeated event.
+const fnTry = (aQuips, sSound = 'boing') => {
+  const fNow = performance.now();
+  if (oState.bBusy || fNow - oState.fLastTry < 450) return 0;
+  oState.fLastTry = fNow; oState.iTries++; oState.iHere++;
+  fnSay(aQuips[(oState.iHere - 1) % aQuips.length]);
+  fnMood(['boquiabierto', 'sonrisa', 'torcido'][oState.iHere % 3]);
+  oAudio.play(sSound);
+  return oState.iHere;
+};
+const fnNoButton = (sText = 'No') => fnButton(sText, 'no', () => fnDeny());
+const fnDuo = (...aButtons) => { const dDuo = fnMake('div', 'duo'); dDuo.append(...aButtons); return dDuo; };
+let fnOnMove = null; // pointer listener of the current screen
+
+/* ---------- Captcha drawings ---------- */
+const S_FLAME = '<path d="M30 4q8 9 0 15q-8-6 0-15Z" fill="#ffb51f"/>';
+const oTiles = {
+  vela: ['Vela', `${S_FLAME}<path d="M24 22h12v32H24Z" fill="#ee4d8b"/><path d="M24 32l12-6v6l-12 6Zm0 12l12-6v6l-12 6Z" fill="#fff"/>`],
+  croqueta: ['Objeto ovalado con mecha', `${S_FLAME}<path d="M30 19v6" stroke="#1b1464" stroke-width="2"/><rect x="20" y="24" width="20" height="32" rx="10" fill="#c97a22"/><path d="M26 32h.1M33 36h.1M27 42h.1M34 47h.1M30 52h.1" stroke="#7d4208" stroke-width="3" stroke-linecap="round"/>`],
+  lapiz: ['Lápiz', '<path d="M24 20h12v36H24Z" fill="#ffd84d"/><path d="M30 5l6 15H24Z" fill="#f3cfa0"/><path d="M30 5l2.4 6h-4.8Z" fill="#1b1464"/><path d="M24 50h12v6H24Z" fill="#ee4d8b"/>'],
+  globo: ['Globo', '<path d="M30 40q-4 8 1 16" fill="none" stroke="#1b1464" stroke-width="2"/><ellipse cx="30" cy="23" rx="15" ry="18" fill="#3b8fe0"/><path d="M27 43l3-4 3 4Z" fill="#3b8fe0"/><path d="M22 17q2-6 7-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+  regalo: ['Regalo', '<path d="M12 28h36v26H12Z" fill="#c8102e"/><path d="M9 20h42v10H9Z" fill="#ee4d8b"/><path d="M26 20h8v34h-8Z" fill="#ffd84d"/><path d="M30 20q-16-2-11-11q8-3 11 11q3-14 11-11q5 9-11 11Z" fill="#ffd84d"/>'],
+  grapadora: ['Grapadora', '<path d="M8 46h44v7H8Z" fill="#1b1464"/><path d="M12 42q-6-16 14-18l24 8q6 4 2 8Z" fill="#c8102e"/><path d="M14 42h36v4H14Z" fill="#9aa3b5"/>']
+};
+
+/* ---------- The ten screens ---------- */
+const aScreens = [
+  { // 1. The yes button runs away
+    sPaper: '#ffd84d', sTitle: '¿Hoy es tu cumpleaños?', sLine: 'El impreso le tutea. Yo, por respeto al cargo, no. Conteste con total sinceridad.', sStamp: 'Anotado', sMood: 'serio',
+    fnBuild: dZone => {
+      const aQuips = ['Vaya, se ha movido.', 'Es un botón tímido. Dele espacio.', 'El «Sí» está reunido. ¿Desea dejarle recado?', 'Le noto a usted con prisa. Y a él también.', 'Hay otro botón. Uno serio, con arraigo.', 'No insista, que luego se queja en Recursos Humanos.'];
+      const dNo = fnNoButton(), dYes = fnMake('button', 'si huye', 'Sí');
+      const fnFlee = (fX, fY) => {
+        if (!fnTry(aQuips)) return;
+        const oHome = dYes.offsetParent.getBoundingClientRect(), fW = dYes.offsetWidth, fH = dYes.offsetHeight;
+        const aAvoid = [dNo, fnEl('dice'), fnEl('titulo')].map(dNode => dNode.getBoundingClientRect());
+        // Random free spot far from the pointer; if none is far enough, the farthest free one
+        let fLeft = oHome.left, fTop = oHome.top, fBest = -1;
+        for (let i = 0; i < 120 && fBest < 170; i++) {
+          const fTryLeft = 16 + Math.random() * (innerWidth - fW - 32), fTryTop = 76 + Math.random() * (innerHeight - fH - 150);
+          if (aAvoid.some(oBox => fTryLeft < oBox.right + 12 && fTryLeft + fW > oBox.left - 12 && fTryTop < oBox.bottom + 12 && fTryTop + fH > oBox.top - 12)) continue;
+          const fGap = Math.hypot(fTryLeft + fW / 2 - fX, fTryTop + fH / 2 - fY);
+          if (fGap > fBest) { fBest = fGap; fLeft = fTryLeft; fTop = fTryTop; }
+        }
+        dYes.style.transform = `translate(${fLeft - oHome.left - dYes.offsetLeft}px,${fTop - oHome.top - dYes.offsetTop}px) rotate(${Math.random() * 16 - 8}deg)`;
+      };
+      dYes.addEventListener('pointerdown', oEvent => fnFlee(oEvent.clientX, oEvent.clientY));
+      dYes.addEventListener('click', oEvent => fnFlee(oEvent.clientX, oEvent.clientY));
+      fnOnMove = oEvent => {
+        if (oEvent.pointerType !== 'mouse') return;
+        const oBox = dYes.getBoundingClientRect(), fGapX = Math.max(oBox.left - oEvent.clientX, 0, oEvent.clientX - oBox.right), fGapY = Math.max(oBox.top - oEvent.clientY, 0, oEvent.clientY - oBox.bottom);
+        if (Math.hypot(fGapX, fGapY) < 34) fnFlee(oEvent.clientX, oEvent.clientY);
+      };
+      dZone.append(fnDuo(dYes, dNo));
+    } },
+  { // 2. The yes button shrinks
+    sPaper: '#a5dcff', sTitle: '¿Cómo que no es tu cumpleaños?', sLine: 'Qué raro. El expediente dice otra cosa, y el expediente no bebe.', sStamp: 'Dudoso', sMood: 'torcido',
+    fnBuild: dZone => {
+      const aQuips = ['Cuidado, que lo está gastando.', 'Ya casi no queda «Sí».', 'Eso que ve es un «Sí» de muestra.', 'Enhorabuena, ha agotado las existencias de este trimestre.'];
+      const dYes = fnButton('Sí', 'si', () => {
+        const iCount = fnTry(aQuips, 'pop');
+        if (iCount) dYes.style.transform = `scale(${[1, .66, .38, .17, .06][Math.min(iCount, 4)]})`;
+      });
+      dYes.style.transition = 'transform .3s cubic-bezier(.3,1.9,.5,1)';
+      dZone.append(fnDuo(dYes, fnNoButton()));
+    } },
+  { // 3. Both buttons swap labels
+    sPaper: '#ffb8d2', sTitle: 'Vamos despacio: ¿hoy es tu cumpleaños?', sLine: 'Tómese su tiempo. A mí me pagan igual.', sStamp: 'Se contradice', sMood: 'severo',
+    fnBuild: dZone => {
+      const aQuips = ['Iba a decir usted que no. Lo he visto.', 'Se han cambiado de sitio. Lo permite el convenio.', 'Trileros no somos. Pero hicimos el curso.', 'La mano es más rápida que el administrado.'];
+      let fSwap = 0;
+      const fnLabel = (dButton, bYes) => { dButton.textContent = bYes ? 'Sí' : 'No'; dButton.className = bYes ? 'si' : 'no'; };
+      const aButtons = [0, 1].map(() => fnMake('button'));
+      const fnSwap = dTouched => { fSwap = performance.now(); fnTry(aQuips, 'pop'); aButtons.forEach(dButton => fnLabel(dButton, dButton !== dTouched)); };
+      aButtons.forEach((dButton, i) => {
+        fnLabel(dButton, i === 0);
+        dButton.addEventListener('pointerenter', () => { if (dButton.className === 'si') fnSwap(dButton); });
+        dButton.addEventListener('click', () => {
+          if (dButton.className === 'si') return fnSwap(dButton);
+          if (performance.now() - fSwap > 400) fnDeny();
+        });
+      });
+      dZone.append(fnDuo(...aButtons));
+    } },
+  { // 4. A catalogue of yes, all of them out of stock
+    sPaper: '#ffffff', sTitle: 'Elige tu modalidad de «Sí»', sLine: 'Nos hemos modernizado: siete formas de decir que es su cumpleaños, y todas igual de eficaces.', sStamp: 'Sin existencias', sMood: 'sonrisa',
+    fnBuild: dZone => {
+      const aQuips = ['Ese lo acabamos de retirar.', 'Buena elección. No queda.', 'Ese era el de exposición.', 'De ese solo teníamos la foto.', 'Se lo llevó una señora muy decidida.', 'Ese viene de Albacete, y viene andando.', 'Y ese era el último. Qué puntería.'];
+      const dGrid = fnMake('div', 'surtido');
+      [['Sí', 'Agotado'], ['Sí, claro', 'Caducado'], ['Sí, flojito', 'No se ha oído'], ['Sí, quiero', 'Eso, en el juzgado'], ['Sí, y punto', 'Y coma'], ['Sí, con tarta', 'Sin tarta'], ['Sí o sí', 'Pues no']].forEach(([sYes, sGone]) => {
+        const dYes = fnButton(sYes, 'si', () => {
+          if (dYes.classList.contains('gastado')) return fnShake(dYes);
+          if (!fnTry(aQuips, 'pop')) return;
+          dYes.textContent = sGone; dYes.className = 'gastado'; fnShake(dYes);
+        });
+        dGrid.append(dYes);
+      });
+      dGrid.append(fnNoButton()); dZone.append(dGrid);
+    } },
+  { // 5. The yes button is badly screwed on
+    sPaper: '#d3c4ff', sTitle: '¿Hoy es tu cumpleaños, sí o sí?', sLine: 'Este «Sí» lo atornilló mi cuñado. Trátelo con cariño.', sStamp: 'Avisado el técnico', sMood: 'torcido',
+    fnBuild: dZone => {
+      const aQuips = ['Ya decía yo que ese tornillo bailaba.', 'Se ha caído. Conste en acta que lo ha tocado usted.'];
+      const dYes = fnButton('Sí', 'si tornillo', () => {
+        const iCount = fnTry(aQuips, oState.iHere ? 'whistle' : 'boing');
+        if (iCount === 1) dYes.classList.add('cuelga');
+        if (iCount === 2) { dYes.classList.add('cae'); dYes.disabled = true; setTimeout(() => { dYes.style.visibility = 'hidden'; }, 900); }
+      });
+      dZone.append(fnDuo(dYes, fnNoButton()));
+    } },
+  { // 6. Take a number
+    sPaper: '#ffd84d', sTitle: 'Para decir «Sí», espera tu turno', sLine: 'Hoy hay algo de cola para el «Sí». Para el «No», en cambio, puede pasar ya.', sStamp: 'Vuelva mañana', sMood: 'serio',
+    fnBuild: dZone => {
+      const aQuips = ['¡Hoy vamos volando!', 'Queda uno. Uno solo. Prepárese.', 'Pausa para el café. Volvemos en veinte minutos, de los nuestros.', 'Sigue el café. Han sacado churros.'];
+      const dPanel = fnMake('p', 'turno'), dMine = fnMake('span', '', 'Su turno'), dNow = fnMake('span', '', 'Atendiendo al'), dNumber = fnMake('b', '', '012');
+      dMine.append(fnMake('b', '', '847')); dNow.append(dNumber); dPanel.append(dMine, dNow);
+      let iShown = 12, iRoll = 0;
+      const fnRoll = iTarget => {
+        clearInterval(iRoll);
+        const iStart = iShown; let iFrame = 0;
+        iRoll = setInterval(() => {
+          iFrame++; iShown = Math.round(iStart + (iTarget - iStart) * Math.min(iFrame / 14, 1));
+          dNumber.textContent = String(iShown).padStart(3, '0'); oAudio.play('tick');
+          if (iFrame >= 14 || !dNumber.isConnected) clearInterval(iRoll);
+        }, 45);
+      };
+      const dYes = fnButton('Sí', 'si', () => {
+        const iCount = fnTry(aQuips, 'tick');
+        if (iCount === 1) fnRoll(431);
+        if (iCount === 2) fnRoll(846);
+        if (iCount === 3) { clearInterval(iRoll); dNumber.textContent = 'Café'; oAudio.play('sad'); }
+        if (iCount) fnShake(dYes);
+      });
+      dZone.append(dPanel, fnDuo(dYes, fnNoButton()));
+    } },
+  { // 7. Terms that refuse to stay accepted
+    sPaper: '#a5dcff', sTitle: 'Para decir «Sí», acepta las condiciones', sLine: 'Son cuatro casillas de nada. Márquelas todas y es suyo.', sStamp: 'Incompleto', sMood: 'sonrisa',
+    fnBuild: dZone => {
+      const aQuips = ['Se ha desmarcado una. Será la humedad.', 'Otra vez. Este papel es muy suyo.', 'Vaya, justo ahora que las tenía todas.', 'Le veo con fe. No la pierda.'];
+      const aMissing = ['Le falta una casilla.', 'Sigue faltando una casilla. La misma u otra, no lo descarte.'];
+      const dSet = fnMake('fieldset', 'clausulas'), aBoxes = [];
+      ['Cumplo un año más y me sienta estupendamente.', 'No diré «si yo no celebro nada».', 'Repartiré la tarta en porciones justas.', 'Fingiré sorpresa cuando proceda.'].forEach((sText, i) => {
+        const dLabel = fnMake('label'), dBox = fnMake('input');
+        dBox.type = 'checkbox'; dBox.id = `clausula${i + 1}`; dLabel.append(dBox, fnMake('span', '', sText)); dSet.append(dLabel); aBoxes.push(dBox);
+        dBox.addEventListener('change', () => {
+          if (!aBoxes.every(dItem => dItem.checked)) return oAudio.play('tick');
+          const aOthers = aBoxes.filter(dItem => dItem !== dBox);
+          setTimeout(() => { aOthers[Math.floor(Math.random() * 3)].checked = false; oState.fLastTry = 0; fnTry(aQuips, 'pop'); }, 260);
+        });
+      });
+      const dYes = fnButton('Sí', 'si', () => { if (fnTry(aMissing, 'sad')) fnShake(dYes); });
+      dZone.append(dSet, fnDuo(dYes, fnNoButton()));
+    } },
+  { // 8. Hold to confirm, up to 99 %
+    sPaper: '#ffb8d2', sTitle: 'Mantén pulsado el «Sí» para confirmar', sLine: 'Hasta el cien por cien, sin soltar. Es tecnología punta, no la fuerce.', sStamp: 'Casi', sMood: 'serio',
+    fnBuild: dZone => {
+      const aDropped = ['Ha soltado. Se veía venir.', 'Otra vez. ¿Y así abre usted los botes?', 'Sin soltar significa, en esencia, no soltar.'];
+      const aAlmost = ['Noventa y nueve. Falta la firma de un superior, y el superior está de puente.', 'Noventa y nueve otra vez. El uno que falta se lo queda la casa.', 'El cien por cien no existe. Lo pusimos por motivar.'];
+      const dYes = fnMake('button', 'si carga'), dText = fnMake('span', '', 'Sí');
+      dYes.append(dText);
+      let fValue = 0, bHolding = false, bDraining = false, iAlmost = 0, fBefore = 0, fStuck = 0;
+      const fnFrame = fNow => {
+        if (!dYes.isConnected) return;
+        const fDelta = Math.min((fNow - fBefore) / 1000, .05); fBefore = fNow;
+        if (bHolding && !bDraining) {
+          fValue = Math.min(99, fValue + fDelta * (fValue < 80 ? 48 : fValue < 95 ? 14 : 5));
+          if (fValue >= 99) { fStuck += fDelta; if (fStuck > .7) { bDraining = true; fnSay(aAlmost[iAlmost++ % 3]); fnMood('torcido'); oAudio.play('sad'); } }
+        } else { fValue = Math.max(0, fValue - fDelta * 70); if (!fValue) { bDraining = false; bHolding = false; fStuck = 0; } }
+        dYes.style.setProperty('--p', fValue / 100); dText.textContent = fValue ? `Sí, al ${Math.floor(fValue)} %` : 'Sí';
+        if (fValue || bHolding) requestAnimationFrame(fnFrame);
+      };
+      const fnStart = () => { if (bHolding || bDraining) return; const bIdle = !fValue; oState.iTries++; bHolding = true; fBefore = performance.now(); fnMood('boquiabierto'); if (bIdle) requestAnimationFrame(fnFrame); };
+      const fnStop = () => { if (!bHolding || bDraining) return; bHolding = false; fnSay(aDropped[oState.iHere++ % 3]); fnMood('sonrisa'); oAudio.play('pop'); };
+      dYes.addEventListener('pointerdown', oEvent => { dYes.setPointerCapture(oEvent.pointerId); fnStart(); });
+      dYes.addEventListener('pointerup', fnStop); dYes.addEventListener('pointercancel', fnStop);
+      dYes.addEventListener('contextmenu', oEvent => oEvent.preventDefault());
+      dYes.addEventListener('keydown', oEvent => { if (oEvent.key === ' ' || oEvent.key === 'Enter') { oEvent.preventDefault(); fnStart(); } });
+      dYes.addEventListener('keyup', fnStop);
+      dZone.append(fnDuo(dYes, fnNoButton()));
+    } },
+  { // 9. The captcha nobody passes
+    sPaper: '#ffffff', sTitle: 'Demuestra que cumples años', sLine: 'Marque todas las velas y pulse el «Sí». Es por seguridad: hay mucho intrusismo.', sStamp: 'Croqueta', sMood: 'severo',
+    fnBuild: dZone => {
+      const aQuips = ['Incorrecto. Una de las velas era una croqueta.', 'Incorrecto. Ha dudado usted en el lápiz.', 'Correcto, pero con mala actitud. No cuenta.', 'Incorrecto. La grapadora se ha ofendido.'];
+      const dGrid = fnMake('div', 'retos');
+      const fnDeal = () => {
+        dGrid.replaceChildren(...['vela', 'vela', 'vela', 'croqueta', 'lapiz', 'globo', 'globo', 'regalo', 'grapadora'].sort(() => Math.random() - .5).map(sKind => {
+          const dTile = fnButton('', '', () => { dTile.setAttribute('aria-pressed', dTile.getAttribute('aria-pressed') !== 'true'); oAudio.play('tick'); });
+          dTile.setAttribute('aria-pressed', 'false'); dTile.setAttribute('aria-label', oTiles[sKind][0]);
+          dTile.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">${oTiles[sKind][1]}</svg>`;
+          return dTile;
+        }));
+      };
+      fnDeal();
+      const dYes = fnButton('Sí', 'si', () => { if (fnTry(aQuips, 'sad')) { fnShake(dGrid); setTimeout(fnDeal, 320); } });
+      const dRow = fnMake('div', 'reto'); dRow.append(dGrid, fnDuo(dYes, fnNoButton())); dZone.append(dRow);
+    } },
+  { // 10. The yes button stands still, because it is a sticker
+    sPaper: '#d3c4ff', sTitle: 'Última oportunidad: ¿hoy es tu cumpleaños?', sLine: 'Esta vez el «Sí» no se mueve, no encoge y no se cae. Palabra de funcionario.', sStamp: 'Diez de diez', sMood: 'sonrisa',
+    fnBuild: dZone => {
+      let bPeeled = false;
+      const dYes = fnButton('No', 'pegatina', () => {
+        if (bPeeled) { if (performance.now() - oState.fLastTry > 700) fnDeny(); return; }
+        if (!fnTry(['Era una pegatina. Técnicamente, no se ha movido: lo ha movido usted.'], 'whistle')) return;
+        bPeeled = true; dYes.classList.add('fuera'); dYes.setAttribute('aria-label', 'No'); fnMood('carcajada');
+      });
+      dYes.setAttribute('aria-label', 'Sí'); dYes.append(fnMake('i', '', 'Sí'));
+      dZone.append(fnDuo(dYes, fnNoButton()));
+    } }
+];
+
+/* ---------- Flow ---------- */
+fnEl('huecos').innerHTML = '<i></i>'.repeat(I_TOTAL);
+const fnRender = () => {
+  const { iStep } = oState, oScreen = aScreens[iStep - 1], dZone = fnEl('zona');
+  oState.iHere = 0; oState.fLastTry = 0; oState.bBusy = false; fnOnMove = null;
+  document.body.classList.remove('fin', 'libre', 'apagada');
+  fnEl('app').hidden = false; fnEl('fin').hidden = true; fnEl('sello').hidden = true; fnEl('brazo').classList.remove('golpe');
+  [...fnEl('huecos').children].forEach((dDot, i) => dDot.classList.toggle('hecho', i < iStep - 1));
+  if (iStep === 0) return;
+  dZone.replaceChildren();
+  if (iStep === I_FINAL) return fnFinal();
+  if (iStep === I_RULING) {
+    const iTries = oState.iTries;
+    document.body.style.setProperty('--paper', '#ff8fb8');
+    fnEl('titulo').textContent = 'Resolución: hoy es tu cumpleaños';
+    fnSay(`Lo ha negado diez veces, y quien lo niega diez veces cumple años. ${iTries ? `Consta también que intentó decir que sí ${iTries === 1 ? 'una vez' : iTries + ' veces'}.` : 'No ha intentado decir que sí ni una sola vez, lo cual es aún más sospechoso.'}`);
+    fnEl('cuenta').textContent = 'Expediente cerrado';
+    fnMood('carcajada'); oAudio.play('fanfare');
+    fnHandOver(dZone);
+  } else {
+    document.body.style.setProperty('--paper', oScreen.sPaper);
+    fnEl('titulo').textContent = oScreen.sTitle; fnSay(oScreen.sLine);
+    fnEl('cuenta').textContent = `Impreso ${iStep} de ${I_TOTAL}`;
+    fnMood(oScreen.sMood === 'severo' ? 'serio' : oScreen.sMood, oScreen.sMood);
+    oScreen.fnBuild(dZone);
+  }
+  fnEl('app').scrollIntoView(); fnEl('titulo').focus({ preventScroll: true });
+};
+
+// Pressing "No": the inspector stamps the form and the next one comes up
+const fnDeny = () => {
+  if (oState.bBusy) return;
+  oState.bBusy = true; fnOnMove = null;
+  fnEl('brazo').classList.add('golpe'); oAudio.duck();
+  setTimeout(() => {
+    fnEl('sello').firstElementChild.textContent = aScreens[oState.iStep - 1].sStamp; fnEl('sello').hidden = false;
+    oAudio.play('stamp'); setTimeout(() => fnEl('brazo').classList.remove('golpe'), 180);
+  }, bCalm ? 0 : 130);
+  setTimeout(() => { oState.iStep++; fnRender(); }, 1150);
+};
+
+/* ---------- Letter and song ---------- */
+const dSong = fnEl('cancion');
+dSong.addEventListener('error', () => { oState.bSongMissing = true; fnEl('mandos').hidden = true; dSong.hidden = true; fnEl('falta').hidden = false; if (oState.iStep === I_FINAL) oAudio.box(); });
+dSong.addEventListener('loadedmetadata', () => { dSong.hidden = !dSong.videoWidth; fnEl('mandos').hidden = false; });
+dSong.addEventListener('timeupdate', () => { if (dSong.duration) fnEl('avance').value = dSong.currentTime / dSong.duration * 1000; });
+['play', 'pause', 'ended'].forEach(sName => dSong.addEventListener(sName, () => { fnEl('play').textContent = dSong.paused ? 'Escuchar' : 'Pausar'; }));
+fnEl('play').addEventListener('click', () => { dSong.paused ? dSong.play().catch(() => {}) : dSong.pause(); });
+fnEl('avance').addEventListener('input', oEvent => { if (dSong.duration) dSong.currentTime = oEvent.target.value / 1000 * dSong.duration; });
+
+const fnLetter = sText => {
+  const aParts = sText.replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/), dLetter = fnEl('carta');
+  dLetter.classList.toggle('corta', sText.length < 260);
+  dLetter.replaceChildren(...aParts.map((sPart, i) => fnMake('p', i === 0 && aParts.length > 1 && sPart.length <= 60 ? 'saludo' : '', sPart)));
+};
+
+// Derives the key from the password and opens both files. A wrong password rejects with OperationError.
+const fnUnlock = async sPassword => {
+  const aSalt = Uint8Array.from(S_SALT.match(/../g), sByte => parseInt(sByte, 16));
+  const oBase = await crypto.subtle.importKey('raw', new TextEncoder().encode(sPassword), 'PBKDF2', false, ['deriveKey']);
+  const oKey = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: aSalt, iterations: I_ITERATIONS }, oBase, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const fnOpen = async sFile => {
+    const oResponse = await fetch(sFile);
+    if (!oResponse.ok) throw new Error(`${sFile}: ${oResponse.status}`);
+    const aBytes = new Uint8Array(await oResponse.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: aBytes.slice(0, 12) }, oKey, aBytes.slice(12));
+  };
+  fnLetter(new TextDecoder().decode(await fnOpen(S_LETTER_FILE)));
+  try { dSong.src = URL.createObjectURL(new Blob([await fnOpen(S_SONG_FILE)], { type: 'video/mp4' })); }
+  catch (oError) { dSong.dispatchEvent(new Event('error')); }
+};
+
+// Ruling screen: offers the letter once it is open, or asks for the password if the link did not carry it
+const fnHandOver = dZone => {
+  const fnDoor = () => { if (oState.iStep === I_RULING) dZone.replaceChildren(fnDuo(fnButton('Recoger mi felicitación', 'si', () => { oState.iStep = I_FINAL; fnRender(); }))); };
+  const fnAsk = () => {
+    if (oState.iStep !== I_RULING) return;
+    const dForm = fnMake('form', 'recogida'), dLabel = fnMake('label', '', 'Contraseña de recogida'), dRow = fnMake('div'), dInput = fnMake('input'), dOpen = fnMake('button', 'si', 'Abrir');
+    dInput.id = dLabel.htmlFor = 'clave'; dInput.type = 'text'; dInput.autocomplete = 'off'; dOpen.type = 'submit';
+    dRow.append(dInput, dOpen); dForm.append(dLabel, dRow); dZone.replaceChildren(dForm);
+    dForm.addEventListener('submit', oEvent => {
+      oEvent.preventDefault(); dOpen.disabled = true; fnSay('Un momento, lo busco en el archivo.');
+      pOpen = fnUnlock(dInput.value.trim());
+      pOpen.then(() => { fnSay('Todo en orden. Aquí tiene.'); fnDoor(); }, oError => {
+        dOpen.disabled = false; fnShake(dForm); oAudio.play('sad');
+        fnSay(oError.name === 'OperationError' ? 'Esa contraseña no figura en el registro. Pruebe otra vez.' : 'No se ha podido descargar la felicitación. Revise la conexión y pulse «Abrir» otra vez.');
+      });
+    });
+  };
+  dZone.append(fnMake('p', '', 'Buscando su expediente en el archivo…'));
+  pOpen.then(fnDoor, fnAsk);
+};
+
+const fnFinal = () => {
+  oAudio.stopBand();
+  fnEl('app').hidden = true; fnEl('fin').hidden = false; document.body.classList.add('fin');
+  fnEl('hueco').append(fnEl('inspector')); fnEl('inspector').setAttribute('aria-label', 'Una tarta de cumpleaños sonriente con una vela encendida');
+  fnEl('soplar').textContent = 'Soplar la vela'; fnMood('sonrisa'); fnEl('pupilas').removeAttribute('transform');
+  void fnEl('inspector').getBoundingClientRect(); // commit the uniform before taking it off
+  requestAnimationFrame(() => document.body.classList.add('libre'));
+  scrollTo(0, 0); fnEl('carta').focus({ preventScroll: true });
+  if (oState.bSongMissing) oAudio.box();
+  else if (oAudio.isMuted()) fnEl('play').textContent = 'Escuchar';
+  else { dSong.currentTime = 0; dSong.play().catch(() => { fnEl('play').textContent = 'Escuchar'; }); }
+};
+const fnConfetti = () => {
+  if (bCalm) return;
+  const aColours = ['#ffc83d', '#ff7fae', '#8ed1ff', '#fff0e2', '#c8102e'], oBox = fnEl('llama').getBoundingClientRect();
+  for (let i = 0; i < 80; i++) {
+    const dBit = fnMake('i', 'confeti'), fAngle = Math.random() * Math.PI * 2, fPush = 90 + Math.random() * 330;
+    dBit.style.background = aColours[i % 5]; document.body.append(dBit);
+    const fX = oBox.left + oBox.width / 2, fY = oBox.top + oBox.height, fTurn = Math.random() * 900 - 450;
+    dBit.animate([
+      { transform: `translate(${fX}px,${fY}px) rotate(0)`, opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' },
+      { transform: `translate(${fX + Math.cos(fAngle) * fPush}px,${fY + Math.sin(fAngle) * fPush * .7 - 60}px) rotate(${fTurn}deg)`, opacity: 1, offset: .35, easing: 'ease-in' },
+      { transform: `translate(${fX + Math.cos(fAngle) * fPush * 1.25}px,${innerHeight + 40}px) rotate(${fTurn * 2.4}deg)`, opacity: 1 }
+    ], { duration: 2400 + Math.random() * 1600 }).finished.finally(() => dBit.remove());
+  }
+};
+fnEl('soplar').addEventListener('click', () => {
+  const bOut = document.body.classList.toggle('apagada');
+  fnEl('soplar').textContent = bOut ? 'Encenderla otra vez' : 'Soplar la vela';
+  if (bOut) { fnMood('carcajada'); oAudio.play('chime'); fnConfetti(); } else fnMood('sonrisa');
+});
+fnEl('repetir').addEventListener('click', () => {
+  dSong.pause(); oAudio.stopBox(); document.querySelectorAll('.confeti').forEach(dBit => dBit.remove()); fnEl('tarta').append(fnEl('inspector'));
+  fnEl('inspector').setAttribute('aria-label', 'El inspector: una tarta con gorra, gafas y bigote');
+  oState.iStep = 1; oState.iTries = 0; fnRender(); oAudio.band();
+});
+
+/* ---------- Global listeners ---------- */
+fnEl('empezar').addEventListener('click', () => { oState.iStep = 1; fnRender(); });
+fnEl('sonido').addEventListener('click', () => {
+  const bMute = fnEl('sonido').getAttribute('aria-pressed') !== 'true';
+  fnEl('sonido').setAttribute('aria-pressed', bMute); fnEl('sonido').textContent = bMute ? 'Poner música' : 'Quitar música'; oAudio.mute(bMute);
+});
+// Browsers only allow sound after a tap, so any first tap starts the band
+document.addEventListener('click', () => { oAudio.wake(); if (oState.iStep < I_FINAL) oAudio.band(); else if (oState.bSongMissing) oAudio.box(); }, true);
+document.addEventListener('visibilitychange', () => oAudio.hidden(document.hidden));
+addEventListener('pointermove', oEvent => { if (oState.iStep < I_FINAL) fnLook(oEvent.clientX, oEvent.clientY); if (fnOnMove) fnOnMove(oEvent); });
+addEventListener('pointerdown', oEvent => { if (oState.iStep < I_FINAL) fnLook(oEvent.clientX, oEvent.clientY); });
+addEventListener('resize', () => { const dRunner = document.querySelector('.huye'); if (dRunner) dRunner.style.transform = ''; });
+
+// The link carries the password after "#". Adding "-final" to it skips the joke, handy to preview the letter.
+const [, sHashKey, sSkip] = decodeURIComponent(location.hash).match(/^#(.*?)(-final)?$/) || [];
+let pOpen = sHashKey ? fnUnlock(sHashKey) : Promise.reject(new Error('No password in the link'));
+pOpen.then(() => { if (sSkip) { oState.iStep = I_FINAL; fnRender(); } }, () => {});
+addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
+</html>
